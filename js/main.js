@@ -8,6 +8,24 @@ const TOUCH = window.matchMedia('(hover: none)').matches;
 // category: startup | client | growth | ai | challenge | personal
 const PROJECTS = [
   {
+    title: 'Flock: hostel in Varkala',
+    blurb: 'Website for a backpacker hostel on the Kerala coast, built from the designer’s Figma. Scroll-driven motion, room cards, policy pages, and a booking bar that sends guests to the hostel’s eZee booking engine with their dates filled in. Static Next.js on AWS, sharing one monorepo with its sister site Kathaa.',
+    tags: ['Next.js 16', 'Tailwind 4', 'Motion', 'AWS'],
+    cats: ['client'],
+    badge: 'freelance · live',
+    media: 'assets/media/flock.jpg',
+    live: 'https://flockhostel.com',
+  },
+  {
+    title: 'Kathaa: boutique hotel in Varkala',
+    blurb: 'Website for an eight-room boutique hotel, built from the designer’s Figma: a journal-style homepage, a room carousel, and a booking card connected to the hotel’s booking engine for online reservations. Also publishes llms.txt so AI assistants can read the hotel’s details.',
+    tags: ['Next.js 16', 'Tailwind 4', 'Motion', 'AWS'],
+    cats: ['client'],
+    badge: 'freelance · live',
+    media: 'assets/media/kathaa.jpg',
+    live: 'https://kathaahotels.com',
+  },
+  {
     title: 'Transparent eCom: growth engineering',
     blurb: 'Growth engineer for a US agency that runs compliant advertising for regulated brands. Moved their WordPress site to Cloudways behind Cloudflare, rebuilt the SEO and AI-search foundations, and automated their GoHighLevel CRM and lemlist outbound sync.',
     tags: ['WordPress', 'Cloudways', 'Cloudflare', 'GoHighLevel', 'SEO / GEO'],
