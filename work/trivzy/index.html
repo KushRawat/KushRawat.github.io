@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trivzy · Case study · Kush Rawat</title>
+  <meta name="description" content="A concierge and operations platform for hostels: guest chat, self check-in and ordering on the phone, with a web dashboard and mobile app for staff." />
+  <meta property="og:title" content="Trivzy · Case study · Kush Rawat" />
+  <meta property="og:description" content="A concierge and operations platform for hostels: guest chat, self check-in and ordering on the phone, with a web dashboard and mobile app for staff." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kushrawat.github.io/work/trivzy/" />
+  <meta property="og:image" content="https://kushrawat.github.io/assets/media/trivzy-flagship.jpg" />
+  <link rel="canonical" href="https://kushrawat.github.io/work/trivzy/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/case.css" />
+</head>
+<body>
+  <header class="cnav">
+    <a class="cnav__logo" href="../../" aria-label="Kush Rawat, home">KR<span>.</span></a>
+    <nav aria-label="Primary">
+      <a href="../../#projects">All projects</a>
+      <a class="btn btn--primary" href="mailto:rawatkush0704@gmail.com">Get in touch</a>
+    </nav>
+  </header>
+
+  <main class="case">
+    <p class="case__eyebrow mono">case study · my own product · live</p>
+    <h1>Trivzy</h1>
+    <p class="case__lede">A concierge and operations platform for hostels. Guests chat, check in and order from their phone. Staff run the front desk from a web dashboard and a mobile app. I build and run all of the tech.</p>
+    <dl class="case__facts"><div><dt>Role</dt><dd>All engineering: architecture, web, mobile, infrastructure and releases. Built with a friend who runs the business side.</dd></div><div><dt>Timeline</dt><dd>May 2026 to now</dd></div><div><dt>Stack</dt><dd>Next.js, TypeScript, Prisma, Supabase, OpenAI, Expo / React Native</dd></div><div><dt>Live</dt><dd><a href="https://trivzy.in" target="_blank" rel="noopener">trivzy.in</a></dd></div></dl>
+
+    <figure>
+      <img src="../../assets/media/trivzy-flagship.jpg" alt="Trivzy hostel dashboard listing check-ins, orders and requests that need attention, with the guest chat shown on a phone" width="1600" height="1000" />
+      <figcaption>The staff dashboard and the guest chat, shown with a demo hostel.</figcaption>
+    </figure>
+
+    <section>
+      <h2>The problem</h2>
+      <p>A backpacker hostel's front desk answers the same questions all day, checks guests in on paper, and takes food and rental requests over WhatsApp. Booking sites and property systems handle the reservation. Nothing covers the stay itself.</p>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+      <ul class="case__list"><li><h3>A chat that answers from the hostel's own facts</h3><p>A guest scans a QR code at the hostel and lands in a chat. The assistant answers about timings, menus, treks and house rules using information that hostel has entered. The language model writes the sentence, but it is not the source of the facts.</p></li><li><h3>Check-in on the guest's phone</h3><p>Guests check in with a phone number, upload an ID and sign on screen. Staff review and approve each one from a queue.</p></li><li><h3>Food orders and rentals</h3><p>Guests order from the café menu to their room or for pickup, and request vehicles and other services, from the same screen as the chat.</p></li><li><h3>A dashboard that starts with what needs doing</h3><p>The staff view opens on check-ins to review, orders to confirm and requests waiting. Below that are occupancy, arrivals and departures, reply times and guest ratings.</p></li><li><h3>A mobile app for staff</h3><p>Staff are rarely at a desk, so the same tools run in an Expo app. A new check-in or order arrives as a push notification that opens the right screen. The app is being prepared for the Play Store.</p></li><li><h3>Many hostels, kept apart</h3><p>Each hostel is a separate tenant, and every API route checks which hostel a request belongs to. Three roles (guest, hostel admin, super admin) decide what each person can see and change. A new hostel is set up by importing its information from a file.</p></li><li><h3>Audited before release</h3><p>Before the mobile release I ran three full review passes over the code and fixed what they found: missing permission checks, weak QR credentials and lists that could load without a limit.</p></li></ul>
+    </section>
+
+    <figure class="case__phones">
+      <img src="../../assets/media/work/trivzy-chat.jpg" alt="Guest chat answering questions about a trek and breakfast times" width="640" height="1385" loading="lazy" />
+      <img src="../../assets/media/work/trivzy-checkin.jpg" alt="Self check-in screen asking for consent and an ID upload" width="640" height="1385" loading="lazy" />
+      <img src="../../assets/media/work/trivzy-food.jpg" alt="Food order screen with a café menu and quantity buttons" width="640" height="1385" loading="lazy" />
+    </figure>
+    <figure>
+      <img src="../../assets/media/work/trivzy-analytics.jpg" alt="Staff dashboard showing occupancy, arrivals today, departures and an occupancy outlook for the week" width="1124" height="781" loading="lazy" />
+      <figcaption>Occupancy and front-desk view. All screens show demo data.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Result</h2>
+      <p>The first hostel runs on Trivzy, with <strong>more than 500 guest check-ins</strong> so far.</p>
+    </section>
+
+    <nav class="case__next" aria-label="More">
+      <p>Next case study: <a href="../transparent-ecom/">Transparent eCom</a></p>
+      <div>
+        <a class="btn btn--ghost" href="../../#projects">All projects</a>
+        <a class="btn btn--primary" href="mailto:rawatkush0704@gmail.com">Get in touch</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="cfoot">© Kush Rawat · Gurugram, India</footer>
+</body>
+</html>

@@ -14,6 +14,7 @@ const PROJECTS = [
     cats: ['client'],
     badge: 'freelance · live',
     media: 'assets/media/flock.jpg',
+    study: 'work/flock-kathaa/',
     live: 'https://flockhostel.com',
   },
   {
@@ -23,6 +24,7 @@ const PROJECTS = [
     cats: ['client'],
     badge: 'freelance · live',
     media: 'assets/media/kathaa.jpg',
+    study: 'work/flock-kathaa/',
     live: 'https://kathaahotels.com',
   },
   {
@@ -31,21 +33,8 @@ const PROJECTS = [
     tags: ['WordPress', 'Cloudways', 'Cloudflare', 'GoHighLevel', 'SEO / GEO'],
     cats: ['client', 'growth'],
     badge: 'contract · Sep 2026 – now',
+    study: 'work/transparent-ecom/',
     live: 'https://livetransparent.com',
-  },
-  {
-    title: 'Growth Insights: reporting app',
-    blurb: 'Internal analytics app for Transparent eCom. Collectors pull GA4, Search Console, Cloudflare, PageSpeed, Bing and GoHighLevel into Postgres.',
-    tags: ['Next.js 16', 'PostgreSQL', 'Drizzle', 'Better Auth', 'Playwright'],
-    cats: ['client', 'growth', 'ai'],
-    badge: 'client · live, internal',
-  },
-  {
-    title: 'Fee-collection AI agent',
-    blurb: 'Built in 48 hours as a trial project for an edtech startup: a school fee desk run by an agent. Student CSV import, conversational fee setup, WhatsApp and email reminders with Razorpay payment links, webhook receipts, escalations and a defaulter report. A cheap router model classifies every request first, so a read-only question can never reach a tool with side effects.',
-    tags: ['Next.js', 'OpenAI Responses API', 'Prisma', 'Razorpay', 'WhatsApp'],
-    cats: ['ai', 'challenge'],
-    badge: 'AI agent · 48-hour build',
   },
   {
     title: 'Luna: local desktop AI assistant',
@@ -57,12 +46,55 @@ const PROJECTS = [
     video: 'assets/media/luna.mp4',
   },
   {
+    title: 'Growth Insights: reporting app',
+    blurb: 'Internal analytics app for Transparent eCom. Collectors pull GA4, Search Console, Cloudflare, PageSpeed, Bing and GoHighLevel into Postgres.',
+    tags: ['Next.js 16', 'PostgreSQL', 'Drizzle', 'Better Auth', 'Playwright'],
+    cats: ['client', 'growth', 'ai'],
+    badge: 'client · live, internal',
+    study: 'work/transparent-ecom/',
+  },
+  {
+    title: 'Speaker Water Eject',
+    blurb: 'Browser-based phone-speaker cleaner, built and grown as an indie product: Web Audio tone sweeps, a sound-test suite, a wet-phone first-aid wizard, an installable offline PWA and 20+ guides written for search and AI answers.',
+    tags: ['Next.js 16', 'Web Audio API', 'SEO / GEO', 'PWA'],
+    cats: ['personal', 'growth'],
+    badge: 'live · indie product',
+    media: 'assets/media/speakerwatereject.jpg',
+    live: 'https://speakerwatereject.com',
+    embed: 'https://speakerwatereject.com/embed/water-eject',
+  },
+  {
+    title: 'HealthBridge Mediwise',
+    blurb: 'Took over a legacy PHP site for a medical-device company: migrated it from cPanel to AWS Lightsail with a Docker mirror of production, and now build new modules for the site as the team needs them.',
+    tags: ['AWS Lightsail', 'Docker', 'PHP', 'MySQL'],
+    cats: ['client'],
+    badge: 'freelance · live',
+    media: 'assets/media/hbm.jpg',
+    live: 'https://healthbridgemediwise.com/cases/',
+  },
+  {
+    title: 'Fee-collection AI agent',
+    blurb: 'Built in 48 hours as a trial project for an edtech startup: a school fee desk run by an agent. Student CSV import, conversational fee setup, WhatsApp and email reminders with Razorpay payment links, webhook receipts, escalations and a defaulter report. A cheap router model classifies every request first, so a read-only question can never reach a tool with side effects.',
+    tags: ['Next.js', 'OpenAI Responses API', 'Prisma', 'Razorpay', 'WhatsApp'],
+    cats: ['ai', 'challenge'],
+    badge: 'AI agent · 48-hour build',
+  },
+  {
     title: 'InoCloud: e-Factura platform',
     blurb: 'Compliance-grade e-invoicing SaaS for Romania’s ANAF e-Factura system, built from scratch: invoice state machine with immutable legal snapshots, multi-tenant RBAC, BullMQ workers, and a Python analytics microservice for WooCommerce sync + sales forecasting.',
     tags: ['Express', 'MongoDB', 'Next.js', 'BullMQ', 'Python'],
     cats: ['client'],
     badge: 'InoventX client',
     media: 'assets/media/inocloud.jpg',
+  },
+  {
+    title: 'Stazo: backpacker hostel',
+    blurb: 'Full website for a backpacker hostel in Jibhi, Himachal Pradesh: rooms, experiences, café, blog and careers, with a booking widget that hands guests to the hotel booking engine with their dates filled in.',
+    tags: ['Next.js 16', 'Tailwind', 'Motion', 'Vercel'],
+    cats: ['client'],
+    badge: 'freelance · live',
+    media: 'assets/media/stazo.jpg',
+    live: 'https://www.stazo.in',
   },
   {
     title: 'Meest ops portal',
@@ -77,34 +109,6 @@ const PROJECTS = [
     tags: ['Express', 'Knex', 'MySQL', 'GitHub Actions', 'PM2'],
     cats: ['client'],
     badge: 'InoventX client',
-  },
-  {
-    title: 'HealthBridge Mediwise',
-    blurb: 'Took over a legacy PHP site for a medical-device company: migrated it from cPanel to AWS Lightsail with a Docker mirror of production, and now build new modules for the site as the team needs them.',
-    tags: ['AWS Lightsail', 'Docker', 'PHP', 'MySQL'],
-    cats: ['client'],
-    badge: 'freelance · live',
-    media: 'assets/media/hbm.jpg',
-    live: 'https://healthbridgemediwise.com/cases/',
-  },
-  {
-    title: 'Stazo: backpacker hostel',
-    blurb: 'Full website for a backpacker hostel in Jibhi, Himachal Pradesh: rooms, experiences, café, blog and careers, with a booking widget that hands guests to the hotel booking engine with their dates filled in.',
-    tags: ['Next.js 16', 'Tailwind', 'Motion', 'Vercel'],
-    cats: ['client'],
-    badge: 'freelance · live',
-    media: 'assets/media/stazo.jpg',
-    live: 'https://www.stazo.in',
-  },
-  {
-    title: 'Speaker Water Eject',
-    blurb: 'Browser-based phone-speaker cleaner, built and grown as an indie product: Web Audio tone sweeps, a sound-test suite, a wet-phone first-aid wizard, an installable offline PWA and 20+ guides written for search and AI answers.',
-    tags: ['Next.js 16', 'Web Audio API', 'SEO / GEO', 'PWA'],
-    cats: ['personal', 'growth'],
-    badge: 'live · indie product',
-    media: 'assets/media/speakerwatereject.jpg',
-    live: 'https://speakerwatereject.com',
-    embed: 'https://speakerwatereject.com/embed/water-eject',
   },
   {
     title: 'Lookstyle: footwear brand',
@@ -182,6 +186,8 @@ const PROJECTS = [
 ];
 
 /* ================= render grid ================= */
+// the first FEATURED_COUNT projects show by default; the rest sit behind "show all"
+const FEATURED_COUNT = 9;
 const grid = document.getElementById('projectGrid');
 
 function initials(title) {
@@ -198,13 +204,14 @@ grid.innerHTML = PROJECTS.map((p, idx) => {
     ? `<button class="card__play" data-embed="${p.embed}" aria-label="Try ${p.title} live"><span>▶</span></button>`
     : '';
   const links = [
+    p.study ? `<a href="${p.study}" data-cursor="link">case study →</a>` : '',
     p.live ? `<a href="${p.live}" target="_blank" rel="noopener" data-cursor="link">live ↗</a>` : '',
     p.code ? `<a href="${p.code}" target="_blank" rel="noopener" data-cursor="link">code ↗</a>` : '',
     p.video ? `<button data-video="${p.video}" data-cursor="link">▶ walkthrough</button>` : '',
     p.embed ? `<button data-embed="${p.embed}" data-cursor="link">▶ try it live</button>` : '',
   ].filter(Boolean).join('');
   return `
-    <article class="card reveal" data-cats="${p.cats.join(' ')}" data-tilt>
+    <article class="card reveal${idx >= FEATURED_COUNT ? ' is-extra' : ''}" data-cats="${p.cats.join(' ')}" data-tilt>
       <div class="card__media">
         <span class="card__badge">${p.badge}</span>
         ${media}
@@ -219,19 +226,41 @@ grid.innerHTML = PROJECTS.map((p, idx) => {
     </article>`;
 }).join('');
 
-/* ================= filters ================= */
+/* ================= filters + show all ================= */
 const chips = document.querySelectorAll('.filters .chip');
+const moreBtn = document.getElementById('projectsMore');
+let activeFilter = 'all';
+let showAll = false;
+function applyProjectView() {
+  const cards = document.querySelectorAll('#projectGrid .card');
+  cards.forEach((card) => {
+    const match = activeFilter === 'all' || card.dataset.cats.split(' ').includes(activeFilter);
+    // a specific filter searches every project; "All" keeps the short list until expanded
+    const collapsed = activeFilter === 'all' && !showAll && card.classList.contains('is-extra');
+    card.classList.toggle('is-hidden', !match || collapsed);
+  });
+  if (moreBtn) {
+    moreBtn.hidden = activeFilter !== 'all';
+    moreBtn.textContent = showAll ? 'Show fewer projects' : `Show all ${cards.length} projects`;
+    moreBtn.setAttribute('aria-expanded', String(showAll));
+  }
+}
 chips.forEach((chip) => {
   chip.addEventListener('click', () => {
     chips.forEach((c) => c.classList.remove('is-active'));
     chip.classList.add('is-active');
-    const f = chip.dataset.filter;
-    document.querySelectorAll('#projectGrid .card').forEach((card) => {
-      const show = f === 'all' || card.dataset.cats.split(' ').includes(f);
-      card.classList.toggle('is-hidden', !show);
-    });
+    activeFilter = chip.dataset.filter;
+    applyProjectView();
   });
 });
+if (moreBtn) {
+  moreBtn.addEventListener('click', () => {
+    showAll = !showAll;
+    applyProjectView();
+    if (!showAll) document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+applyProjectView();
 
 /* ================= video lightbox ================= */
 const lightbox = document.getElementById('lightbox');

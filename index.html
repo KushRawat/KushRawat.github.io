@@ -43,6 +43,7 @@
     <nav class="nav__links" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
+      <a href="#audit" data-audit-link hidden>Audit</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -107,11 +108,12 @@
           </p>
           <p class="flagship__links">
             <a class="btn btn--primary" href="https://trivzy.in" target="_blank" rel="noopener">Visit trivzy.in ↗</a>
+            <a class="btn btn--ghost" href="work/trivzy/">Read the case study</a>
           </p>
         </div>
         <div class="flagship__visual" aria-hidden="true">
           <div class="flagship__glow"></div>
-          <img class="flagship__shot" src="assets/media/trivzy.jpg" alt="" loading="lazy" />
+          <img class="flagship__shot" src="assets/media/trivzy-flagship.jpg" alt="" loading="lazy" />
           <div class="flagship__frame mono">trivzy.in</div>
         </div>
       </article>
@@ -140,6 +142,29 @@
         <button class="chip" data-filter="challenge">Challenges</button>
       </div>
       <div class="grid" id="projectGrid"><!-- populated by js/main.js --></div>
+      <p class="projects__more"><button class="btn btn--ghost" id="projectsMore" type="button" aria-controls="projectGrid" aria-expanded="false">Show all projects</button></p>
+    </section>
+
+    <!-- ============ AUDIT (shown by js/audit.js once an API key is set) ============ -->
+    <section class="section" id="audit" hidden>
+      <h2 class="section__title reveal">Audit your site</h2>
+      <p class="section__lede reveal">
+        Paste a URL. In about 30 seconds you get Google's Lighthouse scores for that page on a
+        phone, and the three things I'd fix first.
+      </p>
+      <form class="audit__form reveal" id="auditForm" novalidate>
+        <label class="audit__label mono" for="auditUrl">Page address</label>
+        <div class="audit__row">
+          <input id="auditUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourwebsite.com" />
+          <button class="btn btn--primary" type="submit" id="auditGo">Run audit</button>
+        </div>
+        <p class="audit__note">
+          Runs through Google PageSpeed Insights. Nothing is stored.
+          <button type="button" class="audit__sample" id="auditSample">See a sample report</button>
+        </p>
+      </form>
+      <p class="audit__status mono" id="auditStatus" role="status" aria-live="polite"></p>
+      <div class="audit__result" id="auditResult" hidden></div>
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
@@ -273,5 +298,6 @@
 
   <script type="module" src="js/scene.js"></script>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/audit.js"></script>
 </body>
 </html>

@@ -4,12 +4,24 @@
 // phone → contact.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 const SMALL = window.matchMedia('(max-width: 820px)').matches;
 const LOWPWR = TOUCH || SMALL; // phones/tablets: dial back GPU cost
 const canvas = document.getElementById('room');
+
+// Real sites that can run on the desk monitor. Only sites that allow being
+// framed are listed; the rest open in a new tab from the panel.
+const LIVE_SITES = [
+  { id: 'flock', name: 'Flock', url: 'https://flockhostel.com/', shot: 'flock' },
+  { id: 'kathaa', name: 'Kathaa', url: 'https://kathaahotels.com/', shot: 'kathaa' },
+  { id: 'stazo', name: 'Stazo', url: 'https://www.stazo.in/', shot: 'stazo' },
+  { id: 'hbm', name: 'HealthBridge', url: 'https://healthbridgemediwise.com/', shot: 'hbm' },
+];
+// a desktop page on a monitor needs a pointer and room to read it
+const LIVE_OK = !TOUCH && !SMALL;
 
 // touch devices tap, not click
 if (TOUCH) {
@@ -28,6 +40,12 @@ renderer.toneMappingExposure = 1.15;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x080a10);
+
+// second renderer for the live monitor: it positions an iframe in the same 3D
+// space as the WebGL scene, so the page sits on the screen in true perspective
+const cssRenderer = new CSS3DRenderer({ element: document.getElementById('rlive3d') });
+cssRenderer.setSize(window.innerWidth, window.innerHeight);
+const cssScene = new THREE.Scene();
 scene.fog = new THREE.Fog(0x080a10, 12, 24);
 
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 60);
@@ -441,10 +459,12 @@ function neonTexture(text) {
 }
 
 /* ============ build the room after models load ============ */
-const SHOTS = ['trivzy', 'caseflow', 'stazo', 'inoventx', 'tasksphere', 'luna'];
+const SHOTS = ['flock', 'kathaa', 'trivzy', 'stazo', 'luna', 'caseflow'];
+let monitorScreen = null; // the desk monitor's screen plane, set when the desk is built
 let monitorMat = null;
 const monitorTextures = [];
 let tvVideo = null;
+let startTv = () => {};
 let tvMat = null;
 
 Promise.all(MODELS.map(loadModel)).then(() => {
@@ -511,14 +531,16 @@ Promise.all(MODELS.map(loadModel)).then(() => {
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(mSize.x * 0.82, mSize.x * 0.82 * 0.625), monitorMat);
   screen.position.set(mCenter.x, mBox.min.y + mSize.y * 0.62, mBox.max.z + 0.006);
   scene.add(screen);
+  monitorScreen = screen;
+  setupLive();
 
-  // second monitor shows a fixed shot (terminal-feel: the InoventX site)
+  // second monitor shows a fixed shot until Deploy Rush starts
   const m2Box = new THREE.Box3().setFromObject(monitor2);
   const m2Size = m2Box.getSize(new THREE.Vector3());
   const m2Center = m2Box.getCenter(new THREE.Vector3());
   const monitor2Mat = new THREE.MeshBasicMaterial({ color: 0x111522 });
   let m2Tex = null;
-  texLoader.load('../assets/media/inoventx.jpg', (t) => {
+  texLoader.load('../assets/media/speakerwatereject.jpg', (t) => {
     t.colorSpace = THREE.SRGBColorSpace;
     m2Tex = t;
     if (!deployActive) { monitor2Mat.map = t; monitor2Mat.needsUpdate = true; }
@@ -543,13 +565,21 @@ Promise.all(MODELS.map(loadModel)).then(() => {
   // TV screen plane: plays walkthrough videos
   tvVideo = document.createElement('video');
   tvVideo.muted = true; tvVideo.loop = true; tvVideo.playsInline = true;
-  tvVideo.preload = 'auto';
-  tvVideo.src = '../assets/media/lookstyle-1.mp4';
-  // show a real frame instead of a blank screen before playback starts
-  tvVideo.addEventListener('loadedmetadata', () => { tvVideo.currentTime = 8; }, { once: true });
-  const vTex = new THREE.VideoTexture(tvVideo);
-  vTex.colorSpace = THREE.SRGBColorSpace;
-  tvMat = new THREE.MeshBasicMaterial({ map: vTex });
+  // the video is only fetched when the TV is first opened; until then the
+  // screen shows a still frame, so the room does not download 5 MB up front
+  tvVideo.preload = 'none';
+  const tvPoster = texLoader.load('../assets/media/lookstyle-1.jpg');
+  tvPoster.colorSpace = THREE.SRGBColorSpace;
+  tvMat = new THREE.MeshBasicMaterial({ map: tvPoster });
+  startTv = () => {
+    if (tvVideo.dataset.live) return;
+    tvVideo.dataset.live = '1';
+    if (!tvVideo.getAttribute('src')) tvVideo.src = '../assets/media/lookstyle-1.mp4';
+    const vTex = new THREE.VideoTexture(tvVideo);
+    vTex.colorSpace = THREE.SRGBColorSpace;
+    tvMat.map = vTex;
+    tvMat.needsUpdate = true;
+  };
   const tvBox = new THREE.Box3().setFromObject(tv);
   const tvSize = tvBox.getSize(new THREE.Vector3());
   const tvScreen = new THREE.Mesh(
@@ -685,7 +715,7 @@ Promise.all(MODELS.map(loadModel)).then(() => {
 
   /* ---- framed stats flanking the Trivzy hostel ---- */
   wallFrame(statTexture('500+', 'check-ins · trivzy'), 0.55, 0.4, [-2.6, 2.35, -2.98]);
-  wallFrame(statTexture('10+', 'apps · 6 months'), 0.5, 0.36, [-1.32, 2.28, -2.98]);
+  wallFrame(statTexture('2nd', 'of 70+ · hackathon'), 0.5, 0.36, [-1.32, 2.28, -2.98]);
 
   /* ---- extra props (density pass) ---- */
   put('kitchenCoffeeMachine', { h: 0.28, pos: [-2.62, 0.5, 0.95], rot: Math.PI / 2 });
@@ -1590,7 +1620,7 @@ function goTo(viewName, view) {
   goalPos.set(...view.pos);
   // portrait screens see a narrower slice: pull the camera back
   const portrait = camera.aspect < 0.8;
-  const f = portrait ? 1.85 : camera.aspect < 1.1 ? 1.3 : 1;
+  const f = viewName === 'live' ? 1 : portrait ? 1.85 : camera.aspect < 1.1 ? 1.3 : 1;
   goalPos.sub(goalTgt).multiplyScalar(f).add(goalTgt);
   // on portrait, pan the overview right so the wall poster enters the frame
   if (portrait && viewName === 'overview') {
@@ -1610,6 +1640,7 @@ function goTo(viewName, view) {
 document.getElementById('rback').addEventListener('click', () => {
   endGame();
   endDeploy();
+  exitLive();
   closePanel();
   goTo('overview', VIEWS.overview);
   blip(620, 380);
@@ -1648,6 +1679,10 @@ function pickHotspot(clientX, clientY) {
 // desktop only: cursor + tooltip follow the pointer over hotspots
 function updateHover() {
   if (TOUCH || gameActive || deployActive) return;
+  if (liveSite) { // no hotspot hints while a live site is in use
+    if (hovered) { hovered = null; tooltip.classList.remove('is-visible'); canvas.style.cursor = 'grab'; }
+    return;
+  }
   if (!pointerDirty || !lastEvent) return;
   pointerDirty = false;
   const id = pickHotspot(lastEvent.clientX, lastEvent.clientY);
@@ -1675,19 +1710,99 @@ function activateHotspot(clientX, clientY) {
   const h = hotspots[id];
   if (id === 'lights') { window.__lights.cycle(); return; } // flip the room, stay put
   blip(440, 700);
+  exitLive();
   if (id === 'toss') { startGame(); return; }
   if (id === 'deploy') { startDeploy(); return; }
   goTo(id, h.view);
   openPanel(id);
-  if (id === 'tv' && tvVideo) tvVideo.play().catch(() => {});
+  if (id === 'tv' && tvVideo) { startTv(); tvVideo.play().catch(() => {}); }
 }
 
 // desktop mouse click path (touch goes through pointerup tap detection above)
 canvas.addEventListener('click', (e) => {
-  if (TOUCH || gameActive || deployActive) return;
+  if (TOUCH || gameActive || deployActive || liveSite) return;
   if (dragMoved > 8) return; // was a drag, not a click
   activateHotspot(e.clientX, e.clientY);
 });
+
+/* ============ live sites on the desk monitor ============ */
+const LIVE_W = 1280, LIVE_H = 800; // the page's layout size, a 16:10 laptop
+const liveBar = document.getElementById('rlive');
+const liveTabs = document.getElementById('rliveTabs');
+const liveOpen = document.getElementById('rliveOpen');
+const liveEl = document.createElement('div');
+liveEl.className = 'rlive3d__screen';
+liveEl.style.width = LIVE_W + 'px';
+liveEl.style.height = LIVE_H + 'px';
+const liveFrame = document.createElement('iframe');
+liveFrame.title = 'Live website on the monitor';
+liveFrame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+liveFrame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+liveEl.appendChild(liveFrame);
+const liveObj = new CSS3DObject(liveEl);
+liveObj.visible = false;
+cssScene.add(liveObj);
+const liveShots = {};
+const liveTexLoader = new THREE.TextureLoader();
+let liveSite = null;
+
+function setupLive() {
+  // sit the page exactly on the screen plane, a hair in front of it
+  const w = monitorScreen.geometry.parameters.width;
+  liveObj.position.copy(monitorScreen.position);
+  liveObj.position.z += 0.002;
+  liveObj.scale.setScalar(w / LIVE_W);
+  if (!LIVE_OK) return;
+  liveTabs.innerHTML = LIVE_SITES.map((x) => `<button type="button" data-live="${x.id}">${x.name}</button>`).join('');
+  liveTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-live]');
+    if (b) enterLive(b.dataset.live);
+  });
+}
+
+// camera position that frames the screen head-on, filling most of the window
+function liveView() {
+  const c = monitorScreen.position;
+  const { width: w, height: h } = monitorScreen.geometry.parameters;
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const d = Math.max((h / 2) / half / 0.76, (w / 2) / (half * camera.aspect) / 0.9);
+  return { pos: [c.x, c.y, c.z + d], tgt: [c.x, c.y, c.z] };
+}
+
+function enterLive(id) {
+  if (!LIVE_OK || !monitorScreen) return;
+  const site = LIVE_SITES.find((x) => x.id === id) || LIVE_SITES[0];
+  const first = !liveSite;
+  liveSite = site;
+  closePanel();
+  goTo('live', liveView());
+  liveBar.hidden = false;
+  liveOpen.href = site.url;
+  liveTabs.querySelectorAll('button').forEach((b) => {
+    const on = b.dataset.live === site.id;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  // hold the site's screenshot on the WebGL screen while the page loads
+  const show = (t) => { if (liveSite === site) { monitorMat.map = t; monitorMat.color.set(0xffffff); monitorMat.needsUpdate = true; } };
+  if (liveShots[site.shot]) show(liveShots[site.shot]);
+  else liveTexLoader.load(`../assets/media/${site.shot}.jpg`, (t) => { t.colorSpace = THREE.SRGBColorSpace; liveShots[site.shot] = t; show(t); });
+  if (liveFrame.getAttribute('src') !== site.url) liveFrame.src = site.url;
+  liveObj.visible = true;
+  if (!first) blip(520, 780);
+}
+
+function exitLive() {
+  if (!liveSite) return;
+  liveSite = null;
+  liveBar.hidden = true;
+  liveObj.visible = false;
+  liveEl.classList.remove('is-on');
+  liveEl.style.display = 'none';
+  liveFrame.removeAttribute('src'); // stop the page, its timers and any media
+}
+
+window.__live = { enter: enterLive, exit: exitLive }; // handy for debugging/tests
 
 /* ============ info panels ============ */
 const panel = document.getElementById('rpanel');
@@ -1697,10 +1812,21 @@ document.getElementById('rpanelClose').addEventListener('click', () => {
   goTo('overview', VIEWS.overview);
 });
 
+// the block at the top of the projects panel: real sites to use on the monitor
+function liveBlock() {
+  if (!LIVE_OK) {
+    return `<p>Live sites: ${LIVE_SITES.map((x) => `<a href="${x.url}" target="_blank" rel="noopener">${x.name} ↗</a>`).join(' · ')}</p>`;
+  }
+  return `<p>Use a real site on this monitor:</p>
+    <div class="vidbtns" id="livebtns">${LIVE_SITES.map((x) => `<button data-live="${x.id}">${x.name}</button>`).join('')}</div>`;
+}
+
 const PANELS = {
   projects: `
     <h2>Projects</h2><span class="sub mono">on the monitor: real shipped work</span>
+    ${liveBlock()}
     <ul>
+      <li><h3>Flock and Kathaa</h3><p>Websites for a hostel and a boutique hotel in Varkala, Kerala, built from the designer's Figma. Both live.</p><a href="https://flockhostel.com" target="_blank" rel="noopener">flockhostel.com ↗</a> · <a href="https://kathaahotels.com" target="_blank" rel="noopener">kathaahotels.com ↗</a></li>
       <li><h3>Trivzy</h3><p>Hostel concierge & ops platform; I built and run all of its tech. Live with 500+ check-ins.</p><a href="https://trivzy.in" target="_blank" rel="noopener">trivzy.in ↗</a></li>
       <li><h3>Growth Insights</h3><p>Reporting app for a US ad agency: GA4, Search Console, Cloudflare and CRM data in one place, with every number traceable to its rows.</p></li>
       <li><h3>Luna</h3><p>Desktop AI assistant running LLMs fully on-device (Electron + node-llama-cpp). Placed 2nd of 70+ at a hackathon.</p></li>
@@ -1738,6 +1864,13 @@ const PANELS = {
 function openPanel(id) {
   panelContent.innerHTML = PANELS[id] || '';
   panel.hidden = false;
+  const live = document.getElementById('livebtns');
+  if (live) {
+    live.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-live]');
+      if (b) enterLive(b.dataset.live);
+    });
+  }
   const btns = document.getElementById('vidbtns');
   if (btns) {
     btns.addEventListener('click', (e) => {
@@ -1746,6 +1879,7 @@ function openPanel(id) {
       btns.querySelectorAll('button').forEach((x) => x.classList.remove('is-active'));
       b.classList.add('is-active');
       tvVideo.src = `../assets/media/${b.dataset.src}.mp4`;
+      startTv();
       tvVideo.play().catch(() => {});
     });
   }
@@ -1755,7 +1889,7 @@ function closePanel() {
   if (tvVideo) tvVideo.pause();
 }
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { endGame(); endDeploy(); closePanel(); goTo('overview', VIEWS.overview); }
+  if (e.key === 'Escape') { endGame(); endDeploy(); exitLive(); closePanel(); goTo('overview', VIEWS.overview); }
 });
 
 // bfcache restore can bring the room back mid-exit: reset the doorway
@@ -1851,7 +1985,7 @@ soundBtn.addEventListener('click', () => {
 /* ============ monitor screenshot cycling ============ */
 let shotIdx = 0;
 setInterval(() => {
-  if (!monitorMat || monitorTextures.length === 0) return;
+  if (!monitorMat || monitorTextures.length === 0 || liveSite) return;
   shotIdx = (shotIdx + 1) % monitorTextures.length;
   monitorMat.map = monitorTextures[shotIdx];
   monitorMat.needsUpdate = true;
@@ -1879,6 +2013,8 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  cssRenderer.setSize(window.innerWidth, window.innerHeight);
+  if (currentView === 'live') { goTo('live', liveView()); return; }
   const v = currentView === 'overview' ? VIEWS.overview : hotspots[currentView]?.view;
   if (v) goTo(currentView, v);
 });
@@ -1917,7 +2053,8 @@ function tick() {
   if (currentView === 'overview' && !intro && !REDUCED) {
     spherical.theta += Math.sin(t * 0.12) * 0.035;
   }
-  spherical.phi = THREE.MathUtils.clamp(spherical.phi + peek.pitch, 0.35, 1.45);
+  // the live monitor is viewed dead level; every other view stays slightly above the horizon
+  spherical.phi = THREE.MathUtils.clamp(spherical.phi + peek.pitch, 0.35, currentView === 'live' ? Math.PI / 2 : 1.45);
   zoom += (zoomTarget - zoom) * 0.15;
   spherical.radius *= zoom;
   camOffset.setFromSpherical(spherical);
@@ -1951,6 +2088,13 @@ function tick() {
 
   updateHover();
   renderer.render(scene, camera);
+  if (liveSite) {
+    // the page only appears once the camera has settled in front of the
+    // screen, so it never floats over furniture during the fly-in
+    const settled = curPos.distanceTo(goalPos) < 0.06;
+    liveEl.classList.toggle('is-on', settled);
+    cssRenderer.render(cssScene, camera);
+  }
   requestAnimationFrame(tick);
 }
 tick();

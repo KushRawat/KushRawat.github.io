@@ -29,6 +29,8 @@
   </div>
 
   <canvas id="room"></canvas>
+  <!-- live websites are drawn here, in the same 3D space as the canvas -->
+  <div class="rlive3d" id="rlive3d"></div>
   <div class="rleave" aria-hidden="true"></div>
 
   <header class="rnav">
@@ -58,6 +60,13 @@
       <button type="button" class="rgame__mode" data-mode="prod" aria-pressed="false">prod <span>no guide</span></button>
     </div>
     <div class="rgame__hint mono" id="gHint">drag & release to toss the crumpled deploy logs 🗑</div>
+  </div>
+
+  <!-- live monitor controls -->
+  <div class="rlive mono" id="rlive" hidden>
+    <span class="rlive__label">live on the monitor</span>
+    <div class="rlive__tabs" id="rliveTabs" role="group" aria-label="Website on the monitor"></div>
+    <a class="rlive__open" id="rliveOpen" target="_blank" rel="noopener">open in a new tab ↗</a>
   </div>
 
   <div class="rtooltip mono" id="rtooltip"></div>

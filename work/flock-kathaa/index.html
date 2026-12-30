@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flock and Kathaa · Case study · Kush Rawat</title>
+  <meta name="description" content="Two hotel websites for a hostel and a boutique hotel in Varkala, Kerala, built from one codebase and connected to the properties&#x27; booking engine." />
+  <meta property="og:title" content="Flock and Kathaa · Case study · Kush Rawat" />
+  <meta property="og:description" content="Two hotel websites for a hostel and a boutique hotel in Varkala, Kerala, built from one codebase and connected to the properties&#x27; booking engine." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://kushrawat.github.io/work/flock-kathaa/" />
+  <meta property="og:image" content="https://kushrawat.github.io/assets/media/flock.jpg" />
+  <link rel="canonical" href="https://kushrawat.github.io/work/flock-kathaa/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/case.css" />
+</head>
+<body>
+  <header class="cnav">
+    <a class="cnav__logo" href="../../" aria-label="Kush Rawat, home">KR<span>.</span></a>
+    <nav aria-label="Primary">
+      <a href="../../#projects">All projects</a>
+      <a class="btn btn--primary" href="mailto:rawatkush0704@gmail.com">Get in touch</a>
+    </nav>
+  </header>
+
+  <main class="case">
+    <p class="case__eyebrow mono">case study · freelance · live since Dec 2026</p>
+    <h1>Flock and Kathaa</h1>
+    <p class="case__lede">Two websites for a hostel and a boutique hotel in Varkala, Kerala. Both were built from the designer's Figma, share one codebase, and send guests into the property's booking engine with their dates already filled in.</p>
+    <dl class="case__facts"><div><dt>Role</dt><dd>Engineering, hosting and launch. Visual design by the client's designer.</dd></div><div><dt>Timeline</dt><dd>Nov to Dec 2026</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, Tailwind 4, Motion, AWS Amplify, Route 53</dd></div><div><dt>Live</dt><dd><a href="https://flockhostel.com" target="_blank" rel="noopener">flockhostel.com</a> · <a href="https://kathaahotels.com" target="_blank" rel="noopener">kathaahotels.com</a></dd></div></dl>
+
+    <figure class="case__pair">
+      <img src="../../assets/media/flock.jpg" alt="Flock homepage: a sunset beach photo with the headline What's next on your mind and a booking bar" width="1400" height="875" />
+      <img src="../../assets/media/kathaa.jpg" alt="Kathaa homepage: a dark journal-style layout with photos of the coast, a room and palm trees" width="1400" height="875" loading="lazy" />
+      <figcaption style="grid-column: 1 / -1">Flock (left) and Kathaa (right), as live on 29 Dec 2026.</figcaption>
+    </figure>
+
+    <section>
+      <h2>The problem</h2>
+      <p>A hospitality group in Varkala was launching two new brands for the winter season: <strong>Flock</strong>, a backpacker hostel, and <strong>Kathaa</strong>, an eight-room boutique hotel. Neither had a website.</p>
+      <p>Rooms and rates were managed in eZee, their property-management system, and bookings came through travel sites. The owners wanted their own sites to take guests straight into that booking engine. The two brands also had to look nothing alike: one loud and social, one quiet and slow.</p>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+      <ul class="case__list"><li><h3>One repository, two sites</h3><p>A monorepo with one Next.js app per brand and a small shared package for behaviour both need: the booking link builder, WhatsApp links and SEO helpers. Each brand keeps its own fonts, colours and components, so a change to one can never restyle the other.</p></li><li><h3>Pages that match the design</h3><p>I checked each section against the Figma coordinates and matched it to within a few pixels. Where the design used a paid typeface the client had no licence for, I found a free one with near-identical letter widths.</p></li><li><h3>A booking bar that hands over the dates</h3><p>The bar builds a link into the property's booking engine with check-in, check-out and guest count already set, so a guest picks dates once. Before the engine was ready, the same bar sent the enquiry to WhatsApp with the dates written into the message.</p></li><li><h3>Motion that stays out of the way</h3><p>Scroll reveals, photo wipes and parallax all run through one small motion system. It follows the visitor's reduced-motion setting, and every page still shows its content with JavaScript switched off.</p></li><li><h3>Fast photos and fonts</h3><p>A build script produces every photo in WebP at four widths. Each page preloads only the fonts used on its first screen.</p></li><li><h3>Readable by search and AI assistants</h3><p>Both sites publish a sitemap, canonical links, robots rules and an llms.txt file that describes the property in plain text.</p></li><li><h3>Owned by the client</h3><p>The sites are static files on AWS Amplify with DNS in Route 53. The code, hosting and domains all sit in the client's own GitHub and AWS accounts.</p></li></ul>
+    </section>
+
+    <figure class="case__pair">
+      <img src="../../assets/media/work/flock-rooms.jpg" alt="Flock rooms section with the heading Stay with flockmates or solo above three room photos" width="1400" height="875" loading="lazy" />
+      <img src="../../assets/media/work/kathaa-booking.jpg" alt="Kathaa booking card with check-in, check-out and guests fields above the rooms section" width="1400" height="875" loading="lazy" />
+    </figure>
+    <figure class="case__phones">
+      <img src="../../assets/media/work/flock-phone.jpg" alt="Flock on a phone, with the booking bar stacked under the hero photo" width="640" height="1385" loading="lazy" />
+      <img src="../../assets/media/work/kathaa-phone.jpg" alt="Kathaa on a phone, with journal cards stacked in one column" width="640" height="1385" loading="lazy" />
+    </figure>
+
+    <section>
+      <h2>Result</h2>
+      <p>Kathaa went live on 3 December 2026 and Flock on 9 December. Kathaa takes reservations online through its booking engine.</p>
+      <table class="case__table">
+        <caption>Lighthouse on a simulated phone, measured on the live sites on 29 Dec 2026. Single lab runs; scores move a few points between runs.</caption>
+        <thead><tr><th scope="col">Site</th><th scope="col">Performance</th><th scope="col">Accessibility</th><th scope="col">Best practices</th><th scope="col">SEO</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Flock</th><td class="n">92</td><td class="n">100</td><td class="n">100</td><td class="n">92</td></tr>
+          <tr><th scope="row">Kathaa</th><td class="n">91</td><td class="n">96</td><td class="n">100</td><td class="n">92</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1.25rem">The 92 for SEO comes from one line. Both sites declare an AI-agent manifest in robots.txt, a newer directive that Lighthouse does not recognise yet. Search engines skip it. Kathaa's 96 for accessibility is one brand colour whose contrast is set by the design.</p>
+    </section>
+
+    <nav class="case__next" aria-label="More">
+      <p>Next case study: <a href="../trivzy/">Trivzy</a></p>
+      <div>
+        <a class="btn btn--ghost" href="../../#projects">All projects</a>
+        <a class="btn btn--primary" href="mailto:rawatkush0704@gmail.com">Get in touch</a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="cfoot">© Kush Rawat · Gurugram, India</footer>
+</body>
+</html>
